@@ -1,5 +1,13 @@
 services:
 
+  phpmyadmin:
+    image: phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
   # ---------- Servicio web: PHP + Apache (tu Dockerfile) ----------
   web:
     build: .                      # Construye la imagen con el Dockerfile de esta carpeta
@@ -17,7 +25,7 @@ services:
     restart: unless-stopped
     # Solo para desarrollar (ver cambios sin reconstruir). Coméntalo antes de entregar:
     volumes:
-       - ./src:/var/www/html
+      - ./src:/var/www/html
 
   # ---------- Servicio de base de datos: MariaDB ----------
   db:
