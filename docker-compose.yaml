@@ -1,0 +1,44 @@
+services:
+
+  # ---------- Servicio web: PHP + Apache (tu Dockerfile) ----------
+  web:
+    build: .                      # Construye la imagen con el Dockerfile de esta carpeta
+    container_name: proyecto-web
+    ports:
+      - "8080:80"                 # http://localhost:8080
+    environment:                  # Credenciales que leerás en PHP con getenv()
+      DB_HOST: db                 # Nombre del servicio de la BD, NO localhost
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy   # Espera a que MariaDB esté lista de verdad
+    restart: unless-stopped
+    # Solo para desarrollar (ver cambios sin reconstruir). Coméntalo antes de entregar:
+    volumes:
+       - ./src:/var/www/html
+
+  # ---------- Servicio de base de datos: MariaDB ----------
+  db:
+    image: mariadb:11.4
+    container_name: proyecto-db
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql                      # Persistencia de los datos
+      - ./sql:/docker-entrypoint-initdb.d:ro        # Scripts .sql iniciales (solo 1ª vez)
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
+    restart: unless-stopped
+
+# ---------- Volúmenes administrados ----------
+volumes:
+  db_data:
