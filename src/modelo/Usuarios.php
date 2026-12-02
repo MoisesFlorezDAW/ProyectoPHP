@@ -1,7 +1,7 @@
 <?php
-require_once __DIR__ . '/../config/database.php';
+require_once __DIR__ . '/../config/Database.php';
 
-class Usuario
+class Usuarios
 {
     private PDO $db;
 
@@ -19,18 +19,85 @@ class Usuario
         return $stmt->fetch(PDO::FETCH_ASSOC);
     }
 
-    public function obtenerTodos(): array { /* SELECT ... */ }
-
-    public function obtenerPorId(int $id): array|false { /* SELECT ... WHERE id_usuario = :id */ }
-
-    public function crear(string $nombre, string $email, string $password,
-                          string $telefono, string $rol): bool
-    {
-        // Aquí se hashea: password_hash($password, PASSWORD_DEFAULT)
-        /* INSERT ... */
+    public function obtenerTodos(): array
+    { /* SELECT ... */
+        return $this->db->query("SELECT * FROM usuarios")->fetchAll();
     }
 
-    public function actualizar(int $id, /* ... */): bool { /* UPDATE ... */ }
+    public function obtenerPorId(int $id): array|false
+    { /* SELECT ... WHERE id_usuario = :id */
+        $sql = "SELECT * FROM usuarios WHERE id_usuario = :id";
+        $stmt = $this->db->prepare($sql);
+        $stmt->execute(["id" => $id]);
+        return $stmt->fetch(PDO::FETCH_ASSOC);
+    }
 
-    public function eliminar(int $id): bool { /* DELETE ... */ }
+    public function crear(
+        string $nombre,
+        string $email,
+        string $password,
+        string $telefono,
+        string $rol
+    ): bool {
+        $sql = "INSERT INTO usuarios (nombre, email, password, telefono, rol) VALUES
+                (:nombre, :email,   :password, :telefono, :rol);";
+
+        $stmt = $this->db->prepare($sql);
+        password_hash($password, PASSWORD_DEFAULT);
+
+        return $stmt->execute([
+            "nombre" => $nombre,
+            "email" => $email,
+            "password" => $password,
+            "telefono" => $telefono,
+            "rol" => $rol,
+        ]);
+    }
+
+    public function actualizar(
+        int $id,
+        string $nombre,
+        string $email,
+        string $telefono,
+        string $rol,
+        ?string $password = null
+    ): bool {
+        // Si no se envía contraseña nueva, se deja la que ya tiene
+        if ($password !== null && $password !== '') {
+            $sql = "UPDATE usuarios
+                SET nombre = :nombre, email = :email, telefono = :telefono,
+                    rol = :rol, password = :password
+                WHERE id_usuario = :id";
+            $params = [
+                "nombre"   => $nombre,
+                "email"    => $email,
+                "telefono" => $telefono,
+                "rol"      => $rol,
+                "password" => password_hash($password, PASSWORD_DEFAULT),
+                "id"       => $id,
+            ];
+        } else {
+            $sql = "UPDATE usuarios
+                SET nombre = :nombre, email = :email, telefono = :telefono,
+                    rol = :rol
+                WHERE id_usuario = :id";
+            $params = [
+                "nombre"   => $nombre,
+                "email"    => $email,
+                "telefono" => $telefono,
+                "rol"      => $rol,
+                "id"       => $id,
+            ];
+        }
+
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute($params);
+    }
+
+    public function eliminar(int $id): bool
+    {
+        $sql = "DELETE FROM usuarios WHERE id_usuario = :id";
+        $stmt = $this->db->prepare($sql);
+        return $stmt->execute(["id" => $id]);
+    }
 }

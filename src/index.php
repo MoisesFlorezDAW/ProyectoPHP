@@ -6,9 +6,6 @@
     <title>CYBEX</title>
 
     <link rel="stylesheet" href="./assets/css/style.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
@@ -26,7 +23,7 @@
             <a href="#contacto">Contacto</a>
         </nav>
 
-        <a class="btn-login" href="login.php">
+        <a class="btn-login" href="vista/login.php">
             Iniciar sesión
         </a>
     </header>

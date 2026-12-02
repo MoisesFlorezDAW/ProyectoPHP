@@ -1,3 +1,22 @@
+<?php
+
+include_once(dirname(__FILE__) . "/../../cabecera.php");
+
+$error = "";
+if (isset($_POST["login"])) {
+    $nick = isset($_POST["usuario"]) && is_string($_POST["usuario"]) ? mb_trim($_POST["usuario"]) : "";
+    $contrasenia = isset($_POST["contrasenia"]) && is_string($_POST["contrasenia"]) ? $_POST["contrasenia"] : "";
+    if ($acl->esValido($nick, $contrasenia)) {
+        $cod = $acl->getCodUsuario($nick);
+        $acceso->registrarUsuario($nick, $acl->getNombre($cod), $acl->getPermisos($cod));
+        header("Location: /index.php");
+        exit;
+    }
+    $error = "Usuario o contraseña incorrectos";
+}
+
+?>
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -5,9 +24,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | CYBEX</title>
     <link rel="stylesheet" href="../assets/css/login.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
@@ -26,19 +42,18 @@
     </div>
 
     <div class="right-panel">
-
-        <form class="login-form">
+          <form class="login-form" method="post">
 
             <h2>Iniciar Sesión</h2>
 
             <div class="input-group">
                 <label>Correo Electrónico</label>
-                <input type="email" placeholder="correo@empresa.com">
+                <input type="email" placeholder="correo@empresa.com" id="usuario">
             </div>
 
             <div class="input-group">
                 <label>Contraseña</label>
-                <input type="password" placeholder="********">
+                <input type="password" placeholder="********" id="contrasenia">
             </div>
 
             <button type="submit" class="btn-login">
