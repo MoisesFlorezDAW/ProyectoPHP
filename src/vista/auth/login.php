@@ -5,9 +5,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login | CYBEX</title>
     <link rel="stylesheet" href="../../assets/css/login.css">
-
-    <link rel="stylesheet"
-    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
 <body>
 
@@ -22,13 +19,12 @@
             personalizados de ciberseguridad.
         </p>
 
-        <i class="fa-solid fa-shield-halved"></i>
     </div>
 
     <div class="right-panel">
 
         <form class="login-form" method="post"
-              action="index.php?controller=auth&amp;action=autenticar">
+              action="index.php?controlador=auth&amp;action=autenticar">
 
             <h2>Iniciar Sesión</h2>
 
@@ -53,14 +49,6 @@
             <button type="submit" class="btn-login">
                 Acceder
             </button>
-
-            <!-- Registro: aún no existe esta página, descomenta cuando la tengas
-            <p class="register-link">
-                ¿No tienes cuenta?
-                <a href="index.php?controller=auth&amp;action=registro">Registrarse</a>
-            </p>
-            -->
-
         </form>
 
     </div>

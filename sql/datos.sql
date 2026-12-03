@@ -53,7 +53,6 @@ INSERT INTO vulnerabilidades (id_auditoria, tipo, descripcion, gravedad) VALUES
 
 -- ---------------------------------------------------------------------
 -- PLANES DE MITIGACIÓN (estado: 0 = pendiente, 1 = en curso, 2 = completado)
--- Requiere que exista la tabla planes_mitigacion en cybex.sql
 -- ---------------------------------------------------------------------
 INSERT INTO planes_mitigacion (id_vulnerabilidad, accion, estado, fecha_inicio, fecha_fin) VALUES
 (1, 'Migrar todas las consultas a sentencias preparadas con PDO',   2, '2026-09-20', '2026-09-30'),

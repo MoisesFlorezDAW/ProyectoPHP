@@ -1,7 +1,6 @@
 -- =====================================================================
 -- Script de inicialización para MariaDB
 -- Se ejecuta automáticamente la primera vez que arranca el contenedor
--- (con el volumen vacío), dentro de la BD definida en MARIADB_DATABASE.
 -- =====================================================================
 
 SET NAMES utf8mb4;

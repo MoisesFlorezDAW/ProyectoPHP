@@ -7,10 +7,10 @@ if (MODO_TRABAJO == "produccion") {
 } else {
     error_reporting(E_ALL);
 }
-date_default_timezone_set("Europe/Madrid"); // Para textarea de verTexto
+date_default_timezone_set("Europe/Madrid");
 
 spl_autoload_register(function (string $clase) {
-    $rutas = ["/models/", "/controllers/", "/clases/", "/config/"];
+    $rutas = ["/modelo/", "/controlador/", "/clases/", "/config/"];
     foreach ($rutas as $ruta) {
         $fichero = RUTABASE . $ruta . $clase . ".php";
         if (file_exists($fichero)) {

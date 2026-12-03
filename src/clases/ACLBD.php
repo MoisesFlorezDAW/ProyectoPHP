@@ -181,12 +181,7 @@ class ACLBD extends ACLBase
         return $fila === false ? false : $fila["nombre"];
     }
 
-    /**
-     * OJO: el comentario de ACLBase dice "true si existe y no está borrado", pero el
-     * nombre del método y setBorrado() indican lo contrario. Aquí se sigue el nombre:
-     * true = el usuario existe y ESTÁ borrado. Si tu profesor espera lo otro,
-     * cambia el === 1 por !== 1.
-     */
+
     public function getBorrado(int $codUsuario): bool
     {
         $fila = $this->_modelo->obtenerPorId($codUsuario);
@@ -199,7 +194,6 @@ class ACLBD extends ACLBase
         if ($fila === false) {
             return false;
         }
-        // Si en la BD hay un rol que no está definido aquí, devuelve false
         return $this->getCodRole($fila["rol"]);
     }
 

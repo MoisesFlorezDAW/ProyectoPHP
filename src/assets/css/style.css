@@ -1,6 +1,6 @@
-/* =========================
-   RESET GENERAL
-========================= */
+/* =========================================================
+   RESET GENERAL Y BASE
+   ========================================================= */
 
 * {
     margin: 0;
@@ -8,239 +8,128 @@
     box-sizing: border-box;
 }
 
-body {
+html, body {
+    min-height: 100vh;
     background: #0f172a;
-    color: white;
+    color: #ffffff;
     font-family: 'Segoe UI', sans-serif;
 }
 
-/* =========================
-   HEADER
-========================= */
+body {
+    display: flex;
+    flex-direction: column;
+}
 
-header {
+.contenido-principal {
+    flex: 1;
+    width: 100%;
+}
+
+a {
+    color: #ffffff;
+}
+
+/* =========================================================
+   HEADER Y FOOTER COMPARTIDOS
+   ========================================================= */
+
+.cabecera-principal {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 8%;
+    padding: 18px 8%;
     background: #111827;
     border-bottom: 1px solid #1e293b;
 }
 
-.logo {
+.cabecera-contenido {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
     font-size: 1.5rem;
     font-weight: bold;
     color: #38bdf8;
+    text-decoration: none;
 }
 
-nav {
+.logo {
+    width: 32px;
+    height: auto;
+}
+
+.nav-usuario {
     display: flex;
-    gap: 30px;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
 }
 
-nav a {
-    color: white;
+.nav-usuario a {
+    color: #ffffff;
     text-decoration: none;
     transition: 0.3s;
 }
 
-nav a:hover {
+.nav-usuario a:hover {
     color: #38bdf8;
 }
 
-.btn-login {
-    background: #38bdf8;
-    border: none;
-    color: white;
-    padding: 10px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-}
-
-/* =========================
-   HERO
-========================= */
-
-.hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 80px 8%;
-    min-height: 80vh;
-}
-
-.hero-content {
-    max-width: 600px;
-}
-
-.hero h1 {
-    font-size: 3rem;
-    margin-bottom: 20px;
-}
-
-.hero p {
+.pie-principal {
+    background: #111827;
     color: #cbd5e1;
-    line-height: 1.8;
+    padding: 22px 8%;
+    text-align: center;
+    border-top: 1px solid #1e293b;
+    font-size: 0.9rem;
 }
 
-.hero-buttons {
-    margin-top: 30px;
+/* =========================================================
+   PANEL DE ADMINISTRACIÓN
+   ========================================================= */
+
+.gestion-datos {
+    padding: 40px 8%;
+}
+
+.botones-tablas {
     display: flex;
-    gap: 15px;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
 }
 
-.btn-primary {
-    background: #38bdf8;
-    color: white;
+.botones-tablas button {
+    padding: 12px 20px;
     border: none;
-    padding: 15px 30px;
-    border-radius: 10px;
+    border-radius: 8px;
+    background: #38bdf8;
+    color: #ffffff;
     cursor: pointer;
-}
-
-.btn-secondary {
-    background: transparent;
-    color: white;
-    border: 2px solid #38bdf8;
-    padding: 15px 30px;
-    border-radius: 10px;
-    cursor: pointer;
-}
-
-.hero-image {
-    font-size: 12rem;
-    color: #38bdf8;
-}
-
-/* =========================
-   ESTADÍSTICAS
-========================= */
-
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
-    padding: 50px 8%;
-}
-
-.stat-card {
-    background: #111827;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center;
-}
-
-.stat-card h2 {
-    color: #38bdf8;
-    font-size: 2rem;
-}
-
-/* =========================
-   SERVICIOS
-========================= */
-
-.services {
-    padding: 80px 8%;
-}
-
-.services h2 {
-    text-align: center;
-    margin-bottom: 50px;
-}
-
-.service-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 25px;
-}
-
-.service-card {
-    background: #111827;
-    padding: 30px;
-    border-radius: 15px;
-    text-align: center;
     transition: 0.3s;
 }
 
-.service-card:hover {
-    transform: translateY(-8px);
+.botones-tablas button:hover {
+    background: #0ea5e9;
 }
 
-.service-card i {
-    font-size: 3rem;
-    color: #38bdf8;
-    margin-bottom: 15px;
+.contenedor-tabla {
+    margin-top: 20px;
 }
 
-/* =========================
-   DASHBOARD
-========================= */
-
-.dashboard {
-    padding: 80px 8%;
+.oculto {
+    display: none;
 }
 
-.dashboard-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 40px;
-}
-
-.security-score {
-    background: #22c55e;
-    padding: 10px 20px;
-    border-radius: 20px;
-}
-
-.dashboard-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 20px;
-}
-
-.card {
-    background: #111827;
-    border-radius: 15px;
-    padding: 30px;
-}
-
-.number {
-    display: block;
-    margin-top: 15px;
-    font-size: 2rem;
-    font-weight: bold;
-}
-
-.danger {
-    color: #ef4444;
-}
-
-.warning {
-    color: #f59e0b;
-}
-
-.success {
-    color: #22c55e;
-}
-
-.info {
-    color: #38bdf8;
-}
-
-/* =========================
-   INFORMES
-========================= */
-
-.reports {
-    padding: 80px 8%;
-}
-
-.reports h2 {
-    text-align: center;
-    margin-bottom: 40px;
-}
-
-.report-table {
+.tabla-responsiva {
     overflow-x: auto;
 }
 
@@ -250,88 +139,157 @@ table {
     background: #111827;
 }
 
-th,
-td {
-    padding: 15px;
-    text-align: left;
-}
-
 th {
     background: #1e293b;
 }
 
-tr {
+th,
+td {
+    padding: 15px;
     border-bottom: 1px solid #334155;
+    text-align: left;
 }
 
-td button {
-    background: #38bdf8;
-    border: none;
-    color: white;
-    padding: 8px 15px;
-    border-radius: 6px;
-    cursor: pointer;
+tr:hover {
+    background: #172033;
 }
 
-/* =========================
-   RECOMENDACIONES
-========================= */
-
-.recommendations {
-    padding: 80px 8%;
-}
-
-.recommendations h2 {
-    margin-bottom: 30px;
-}
-
-.recommendation {
+.formulario-admin {
     background: #111827;
-    margin-bottom: 15px;
     padding: 20px;
-    border-left: 5px solid #22c55e;
-    border-radius: 8px;
+    border-radius: 10px;
+    margin: 20px 0;
 }
 
-/* =========================
-   FOOTER
-========================= */
-
-footer {
-    background: #111827;
-    padding: 25px;
-    text-align: center;
-    border-top: 1px solid #1e293b;
+.formulario-admin form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
 }
 
-/* =========================
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 5px;
+    color: #cbd5e1;
+}
+
+.campo input,
+.campo select {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.acciones-formulario {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.btn-guardar,
+.btn-editar,
+.btn-eliminar,
+.btn-limpiar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-guardar {
+    background: #22c55e;
+}
+
+.btn-editar {
+    background: #f59e0b;
+}
+
+.btn-eliminar {
+    background: #ef4444;
+}
+
+.btn-limpiar {
+    background: #64748b;
+}
+
+.btn-guardar:hover {
+    background: #16a34a;
+}
+
+.btn-editar:hover {
+    background: #d97706;
+}
+
+.btn-eliminar:hover {
+    background: #dc2626;
+}
+
+.btn-limpiar:hover {
+    background: #475569;
+}
+
+.acciones-tabla {
+    white-space: nowrap;
+}
+
+.acciones-tabla .form-eliminar {
+    display: inline;
+    margin: 0;
+}
+
+.acciones-tabla .btn-editar {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.mensaje {
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #14532d;
+    color: #dcfce7;
+    margin: 15px 0;
+}
+/* =========================================================
    RESPONSIVE
-========================= */
+   ========================================================= */
 
 @media (max-width: 768px) {
+    .contenedor-login {
+        flex-direction: column;
+        min-height: auto;
+    }
 
-    header {
+    .panel-izquierdo {
+        display: none;
+    }
+
+    .cabecera-principal,
+    .cabecera-panel {
         flex-direction: column;
         gap: 15px;
     }
 
-    .hero {
+    .portada {
         flex-direction: column;
         text-align: center;
         gap: 40px;
     }
 
-    .hero h1 {
+    .portada h1 {
         font-size: 2.2rem;
     }
 
-    .dashboard-header {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    nav {
-        flex-wrap: wrap;
+    .nav-usuario {
         justify-content: center;
     }
 }
