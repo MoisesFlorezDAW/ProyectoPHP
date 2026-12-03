@@ -1,13 +1,21 @@
 services:
 
-  # ---------- Servicio web: PHP + Apache (tu Dockerfile) ----------
+  phpmyadmin:
+    image: phpmyadmin
+    ports:
+      - "8081:80"
+    environment:
+      PMA_HOST: db
+    depends_on:
+      - db
+  # ---------- Servicio web: PHP + Apache----------
   web:
-    build: .                      # Construye la imagen con el Dockerfile de esta carpeta
+    build: .      
     container_name: proyecto-web
     ports:
-      - "8080:80"                 # http://localhost:8080
-    environment:                  # Credenciales que leerás en PHP con getenv()
-      DB_HOST: db                 # Nombre del servicio de la BD, NO localhost
+      - "8080:80"                 
+    environment:                  
+      DB_HOST: db                 
       DB_NAME: ${DB_NAME}
       DB_USER: ${DB_USER}
       DB_PASSWORD: ${DB_PASSWORD}
@@ -15,9 +23,9 @@ services:
       db:
         condition: service_healthy   # Espera a que MariaDB esté lista de verdad
     restart: unless-stopped
-    # Solo para desarrollar (ver cambios sin reconstruir). Coméntalo antes de entregar:
-    volumes:
-       - ./src:/var/www/html
+    # Solo para desarrollar (ver cambios sin reconstruir).
+    #volumes:
+      #- ./src:/var/www/html 
 
   # ---------- Servicio de base de datos: MariaDB ----------
   db:

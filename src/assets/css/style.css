@@ -1,0 +1,295 @@
+/* =========================================================
+   RESET GENERAL Y BASE
+   ========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    min-height: 100vh;
+    background: #0f172a;
+    color: #ffffff;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+.contenido-principal {
+    flex: 1;
+    width: 100%;
+}
+
+a {
+    color: #ffffff;
+}
+
+/* =========================================================
+   HEADER Y FOOTER COMPARTIDOS
+   ========================================================= */
+
+.cabecera-principal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background: #111827;
+    border-bottom: 1px solid #1e293b;
+}
+
+.cabecera-contenido {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #38bdf8;
+    text-decoration: none;
+}
+
+.logo {
+    width: 32px;
+    height: auto;
+}
+
+.nav-usuario {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.nav-usuario a {
+    color: #ffffff;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.nav-usuario a:hover {
+    color: #38bdf8;
+}
+
+.pie-principal {
+    background: #111827;
+    color: #cbd5e1;
+    padding: 22px 8%;
+    text-align: center;
+    border-top: 1px solid #1e293b;
+    font-size: 0.9rem;
+}
+
+/* =========================================================
+   PANEL DE ADMINISTRACIÓN
+   ========================================================= */
+
+.gestion-datos {
+    padding: 40px 8%;
+}
+
+.botones-tablas {
+    display: flex;
+    gap: 10px;
+    margin: 25px 0;
+    flex-wrap: wrap;
+}
+
+.botones-tablas button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #38bdf8;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.botones-tablas button:hover {
+    background: #0ea5e9;
+}
+
+.contenedor-tabla {
+    margin-top: 20px;
+}
+
+.oculto {
+    display: none;
+}
+
+.tabla-responsiva {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #111827;
+}
+
+th {
+    background: #1e293b;
+}
+
+th,
+td {
+    padding: 15px;
+    border-bottom: 1px solid #334155;
+    text-align: left;
+}
+
+tr:hover {
+    background: #172033;
+}
+
+.formulario-admin {
+    background: #111827;
+    padding: 20px;
+    border-radius: 10px;
+    margin: 20px 0;
+}
+
+.formulario-admin form {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+}
+
+.campo label {
+    margin-bottom: 5px;
+    color: #cbd5e1;
+}
+
+.campo input,
+.campo select {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background: #1e293b;
+    color: #ffffff;
+}
+
+.acciones-formulario {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+
+.btn-guardar,
+.btn-editar,
+.btn-eliminar,
+.btn-limpiar {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-guardar {
+    background: #22c55e;
+}
+
+.btn-editar {
+    background: #f59e0b;
+}
+
+.btn-eliminar {
+    background: #ef4444;
+}
+
+.btn-limpiar {
+    background: #64748b;
+}
+
+.btn-guardar:hover {
+    background: #16a34a;
+}
+
+.btn-editar:hover {
+    background: #d97706;
+}
+
+.btn-eliminar:hover {
+    background: #dc2626;
+}
+
+.btn-limpiar:hover {
+    background: #475569;
+}
+
+.acciones-tabla {
+    white-space: nowrap;
+}
+
+.acciones-tabla .form-eliminar {
+    display: inline;
+    margin: 0;
+}
+
+.acciones-tabla .btn-editar {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.mensaje {
+    padding: 10px 12px;
+    border-radius: 6px;
+    background: #14532d;
+    color: #dcfce7;
+    margin: 15px 0;
+}
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width: 768px) {
+    .contenedor-login {
+        flex-direction: column;
+        min-height: auto;
+    }
+
+    .panel-izquierdo {
+        display: none;
+    }
+
+    .cabecera-principal,
+    .cabecera-panel {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .portada {
+        flex-direction: column;
+        text-align: center;
+        gap: 40px;
+    }
+
+    .portada h1 {
+        font-size: 2.2rem;
+    }
+
+    .nav-usuario {
+        justify-content: center;
+    }
+}

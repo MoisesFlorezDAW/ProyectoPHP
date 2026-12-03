@@ -1,7 +1,6 @@
 -- =====================================================================
 -- Script de inicialización para MariaDB
 -- Se ejecuta automáticamente la primera vez que arranca el contenedor
--- (con el volumen vacío), dentro de la BD definida en MARIADB_DATABASE.
 -- =====================================================================
 
 SET NAMES utf8mb4;
@@ -13,10 +12,11 @@ CREATE TABLE usuarios (
     id_usuario  INT          NOT NULL AUTO_INCREMENT,
     nombre      VARCHAR(40)  NOT NULL,
     email       VARCHAR(320) NOT NULL,
-    contraseña    VARCHAR(255) NOT NULL,               -- hash de password_hash()
-    telefono    VARCHAR(15)  NOT NULL,
+    password    VARCHAR(255) NOT NULL,               -- hash de password_hash()
+    telefono VARCHAR(15) NULL,
     rol         VARCHAR(40)  NOT NULL DEFAULT 'usuario',
-    CONSTRAINT pk_usuarios PRIMARY KEY (id_usuario),
+    borrado TINYINT(1) NOT NULL DEFAULT 0,
+    CONSTRAINT pk_usuarios PRIMARY KEY (id_usuario), 
     CONSTRAINT uq_usuarios_email UNIQUE (email),     -- no se repiten emails (se usa para el login)
     CONSTRAINT ck_usuarios_email
         CHECK (email REGEXP '^[a-zA-Z0-9._-]+@[a-zA-Z0-9.-]+[.][a-zA-Z]{2,}$'),
@@ -68,4 +68,20 @@ CREATE TABLE vulnerabilidades (
         REFERENCES auditorias (id_auditoria)
         ON UPDATE CASCADE
         ON DELETE CASCADE
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+CREATE TABLE planes_mitigacion (
+    id_plan            INT          NOT NULL AUTO_INCREMENT,
+    id_vulnerabilidad  INT          NOT NULL,
+    accion             VARCHAR(255) NOT NULL,
+    estado             INT          NOT NULL DEFAULT 0,
+    fecha_inicio       DATE         NOT NULL,
+    fecha_fin          DATE         NULL,                -- puede no estar terminado
+    CONSTRAINT pk_planes_mitigacion PRIMARY KEY (id_plan),
+    CONSTRAINT fk_planes_vulnerabilidad FOREIGN KEY (id_vulnerabilidad)
+        REFERENCES vulnerabilidades (id_vulnerabilidad)
+        ON UPDATE CASCADE
+        ON DELETE CASCADE,
+    CONSTRAINT ck_planes_fechas
+        CHECK (fecha_fin IS NULL OR fecha_fin >= fecha_inicio)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
