@@ -81,7 +81,7 @@ class Acceso
      */
     public function registrarUsuario(string $nick, string $nombre, array $permisos): bool
     {
-        if (mb_trim($nick) == "") {
+        if (trim($nick) == "") {
             return false;
         }
 

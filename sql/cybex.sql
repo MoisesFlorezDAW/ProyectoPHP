@@ -14,8 +14,9 @@ CREATE TABLE usuarios (
     nombre      VARCHAR(40)  NOT NULL,
     email       VARCHAR(320) NOT NULL,
     password    VARCHAR(255) NOT NULL,               -- hash de password_hash()
-    telefono    VARCHAR(15)  NOT NULL,
+    telefono VARCHAR(15) NULL,
     rol         VARCHAR(40)  NOT NULL DEFAULT 'usuario',
+    borrado TINYINT(1) NOT NULL DEFAULT 0,
     CONSTRAINT pk_usuarios PRIMARY KEY (id_usuario), 
     CONSTRAINT uq_usuarios_email UNIQUE (email),     -- no se repiten emails (se usa para el login)
     CONSTRAINT ck_usuarios_email

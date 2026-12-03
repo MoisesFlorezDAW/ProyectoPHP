@@ -10,7 +10,7 @@ if (MODO_TRABAJO == "produccion") {
 date_default_timezone_set("Europe/Madrid"); // Para textarea de verTexto
 
 spl_autoload_register(function (string $clase) {
-    $rutas = ["/scripts/clases/", "/aplicacion/clases/"];
+    $rutas = ["/models/", "/controllers/", "/clases/", "/config/"];
     foreach ($rutas as $ruta) {
         $fichero = RUTABASE . $ruta . $clase . ".php";
         if (file_exists($fichero)) {
@@ -20,9 +20,14 @@ spl_autoload_register(function (string $clase) {
     }
 });
 
+// Escapa texto antes de imprimirlo en HTML (evita XSS)
+function e(mixed $valor): string
+{
+    return htmlspecialchars((string) $valor, ENT_QUOTES, 'UTF-8');
+}
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
-$acl = new ACLArray();
+$acl = new ACLBD();
 $acceso = new Acceso();

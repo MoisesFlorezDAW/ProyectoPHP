@@ -1,0 +1,139 @@
+.gestion-datos{
+    padding:40px;
+}
+
+.botones-tablas{
+    display:flex;
+    gap:10px;
+    margin:25px 0;
+    flex-wrap:wrap;
+}
+
+.botones-tablas button{
+    padding:12px 20px;
+    border:none;
+    border-radius:8px;
+    background:#38bdf8;
+    color:white;
+    cursor:pointer;
+}
+
+.botones-tablas button:hover{
+    background:#0ea5e9;
+}
+
+.contenedor-tabla{
+    margin-top:20px;
+}
+
+.oculto{
+    display:none;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    background:#111827;
+}
+
+th{
+    background:#1e293b;
+}
+
+th,
+td{
+    padding:15px;
+    border-bottom:1px solid #334155;
+    text-align:left;
+}
+
+tr:hover{
+    background:#172033;
+}
+
+a{
+    color: white;
+}
+
+.formulario-admin{
+    background:#111827;
+    padding:20px;
+    border-radius:10px;
+    margin:20px 0;
+}
+
+.formulario-admin form{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:15px;
+}
+
+.campo{
+    display:flex;
+    flex-direction:column;
+}
+
+.campo label{
+    margin-bottom:5px;
+    color:#cbd5e1;
+}
+
+.campo input,
+.campo select{
+    padding:10px;
+    border:none;
+    border-radius:6px;
+    background:#1e293b;
+    color:white;
+}
+
+.acciones-formulario{
+    grid-column:1 / -1;
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin-top:10px;
+}
+
+.btn-guardar,
+.btn-editar,
+.btn-eliminar,
+.btn-limpiar{
+    padding:10px 20px;
+    border:none;
+    border-radius:6px;
+    color:white;
+    cursor:pointer;
+}
+
+.btn-guardar{
+    background:#22c55e;
+}
+
+.btn-editar{
+    background:#f59e0b;
+}
+
+.btn-eliminar{
+    background:#ef4444;
+}
+
+.btn-limpiar{
+    background:#64748b;
+}
+
+.btn-guardar:hover{
+    background:#16a34a;
+}
+
+.btn-editar:hover{
+    background:#d97706;
+}
+
+.btn-eliminar:hover{
+    background:#dc2626;
+}
+
+.btn-limpiar:hover{
+    background:#475569;
+}
